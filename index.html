@@ -7,6 +7,9 @@
 <main>
     <p id="fecha"></p>
     <p>Bienvenidos a TECNO PLAY</p>
+    <a href="login.html">
+        <button>Iniciar sesión</button>
+    </a>
     <img src="imagen pagina web.jpg" height="300" width="500"/>
     <select onchange="elegircomputador(this.value)">
         <option value="">Seleccione el tipo de computador</option>
@@ -22,6 +25,52 @@
     <p> Computadores gamers y Computadores para uso diario</p>
     <input type="text" onkeydown="mostrartecla(event) ">
     <p id="tecla"></p>
+
+    <section id="crud-productos">
+
+    <h2>Administrar productos TECNO PLAY</h2>
+
+    <form id="formProducto">
+
+        <input type="hidden" id="productoId">
+
+        <input type="text" id="productoNombre"
+        placeholder="Nombre del producto" required>
+
+        <input type="text" id="productoCategoria"
+        placeholder="Categoría" required>
+
+        <input type="number" id="productoPrecio"
+        placeholder="Precio" required>
+
+        <button type="submit">
+            Insertar producto
+        </button>
+
+    </form>
+
+    <p id="mensajeCRUD"></p>
+
+    <button type="button" id="consultarProductos">
+        Consultar productos
+    </button>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody id="tablaProductos"></tbody>
+    </table>
+
+</section>
+
 </main>
 <footer>
     <button id="contacto" onclick="mostrarInformacion()">mostrar información de contacto</button>
@@ -30,6 +79,7 @@
     <p>© 2026 tecno play - Todos los derechos reservados</p>
 
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 </body>
 </html>
